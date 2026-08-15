@@ -93,3 +93,22 @@ require('dap-go').setup {
     detached = vim.fn.has 'win32' == 0,
   },
 }
+
+-- Install php specific config (requires a clone of xdebug/vscode-php-debug in ~/code)
+dap.adapters.php = {
+  type = 'executable',
+  command = 'node',
+  args = { vim.fn.expand '~/code/vscode-php-debug/out/phpDebug.js' },
+}
+
+dap.configurations.php = {
+  {
+    type = 'php',
+    request = 'launch',
+    name = 'Listen for Xdebug',
+    port = 9000,
+    pathMappings = {
+      ['/app'] = vim.fn.getcwd(),
+    },
+  },
+}
