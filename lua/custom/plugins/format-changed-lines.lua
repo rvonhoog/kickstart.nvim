@@ -42,7 +42,7 @@ vim.api.nvim_create_autocmd('BufWritePre', {
           conform.format {
             bufnr = bufnr,
             lsp_format = 'fallback',
-            timeout_ms = 500,
+            timeout_ms = 2000, -- phpcbf + phpcbf_docblocks run back to back (~350ms idle)
             range = {
               start = { start_line, 0 },
               ['end'] = { end_line, 0 },
@@ -56,7 +56,7 @@ vim.api.nvim_create_autocmd('BufWritePre', {
       conform.format {
         bufnr = bufnr,
         lsp_format = 'fallback',
-        timeout_ms = 500,
+        timeout_ms = 2000,
       }
     end
   end,

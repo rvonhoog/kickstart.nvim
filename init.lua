@@ -801,12 +801,19 @@ do
     -- You can also specify external formatters in here.
     formatters_by_ft = {
       lua = { 'stylua' },
+      -- Project phpcbf (picks up the repo's phpcs.xml), then a docblock-asterisk pass the ruleset doesn't cover
+      php = { 'phpcbf', 'phpcbf_docblocks' },
       -- rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
       -- python = { "isort", "black" },
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
       -- javascript = { "prettierd", "prettier", stop_after_first = true },
+    },
+    formatters = {
+      phpcbf_docblocks = vim.tbl_extend('force', require 'conform.formatters.phpcbf', {
+        args = { '--standard=' .. vim.fn.stdpath 'config' .. '/phpcs-docblocks.xml', '$FILENAME' },
+      }),
     },
   }
 

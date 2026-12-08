@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- Aligns docblock asterisks only; keeps the indentation of nested @OA annotation lines. -->
+<ruleset name="DocblockAlignment">
+    <rule ref="Squiz.Commenting.DocCommentAlignment">
+        <exclude name="Squiz.Commenting.DocCommentAlignment.SpaceAfterStar"/>
+    </rule>
+</ruleset>
