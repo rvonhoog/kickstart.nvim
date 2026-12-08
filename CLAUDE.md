@@ -45,7 +45,7 @@ lua/
     └── plugins/
         ├── init.lua                  # Auto-loader: requires every sibling *.lua file
         ├── options.lua               # relativenumber, 4-space tabs
-        ├── codeium.lua               # Codeium AI completion
+        ├── minuet.lua                # Claude AI inline completion (minuet-ai; Tab via blink in init.lua)
         ├── hardtime.lua              # Vim habit training
         ├── tmux-navigation.lua       # <C-h/j/k/l> across nvim/tmux panes
         └── format-changed-lines.lua  # Format only changed lines on save
@@ -59,7 +59,7 @@ lua/
 ### Custom Extensions
 - Monokai Pro colorscheme with the `machine` filter
 - Relative line numbers, 4-space indentation defaults
-- Codeium AI completion integration
+- Claude AI inline completion via minuet-ai (needs ANTHROPIC_API_KEY)
 - Format-on-save is intentionally handled by `custom/plugins/format-changed-lines.lua` (gitsigns-hunk-scoped) instead of conform's `format_on_save`
 - PHP debugging via nvim-dap + vscode-php-debug (Xdebug on port 9000, `/app` path mapping)
 

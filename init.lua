@@ -865,6 +865,19 @@ do
       --
       -- See `:help blink-cmp-config-keymap` for defining your own keymap
       preset = 'default',
+      -- Tab accepts a minuet AI suggestion if one is showing (custom/plugins/minuet.lua),
+      -- otherwise keeps the preset's snippet jump / plain tab.
+      ['<Tab>'] = {
+        function()
+          local ok, vt = pcall(require, 'minuet.virtualtext')
+          if ok and vt.action.is_visible() then
+            vt.action.accept()
+            return true
+          end
+        end,
+        'snippet_forward',
+        'fallback',
+      },
 
       -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
       --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
