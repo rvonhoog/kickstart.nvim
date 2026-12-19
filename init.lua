@@ -124,6 +124,11 @@ do
   --  See `:help 'clipboard'`
   vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 
+  -- Inside tmux or SSH, also send yanks as OSC 52 so they reach the clipboard
+  -- of the machine you're sitting at (Omarchy's provider). Linux only: on
+  -- macOS it would swap pbpaste for an OSC 52 paste query inside tmux.
+  if vim.fn.has 'linux' == 1 then require('config.remote_clipboard').setup() end
+
   -- Enable break indent
   vim.o.breakindent = true
 
